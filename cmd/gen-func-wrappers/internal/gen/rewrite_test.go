@@ -2036,10 +2036,7 @@ func Random(r *rand.Rand, n *yaml.Node) {}
 // checked out side by side, but still skips the modules nested
 // in such a module, because they are not part of its packages.
 func TestRewriteDir_EntersModulesBelowNonModuleDir(t *testing.T) {
-	root := t.TempDir()
-	inModule, err := isWithinModule(root)
-	require.NoError(t, err)
-	require.False(t, inModule, "the temporary directory %s must not be within a module for this test", root)
+	root := tempDirOutsideModule(t)
 	outdated := "package p\n\nimport \"github.com/domonda/go-function\"\n\nvar fWrapper = function.WrapperTODO(F)\n\nfunc F() {}\n"
 	writeFiles(t, root, map[string]string{
 		"a/go.mod":        "module example.com/a\n\ngo 1.22\n",
@@ -2047,7 +2044,7 @@ func TestRewriteDir_EntersModulesBelowNonModuleDir(t *testing.T) {
 		"a/nested/go.mod": "module example.com/a/nested\n\ngo 1.22\n",
 		"a/nested/n.go":   outdated,
 	})
-	err = RewriteDir(filepath.Join(root, "..."), false, nil, true, nil, nil)
+	err := RewriteDir(filepath.Join(root, "..."), false, nil, true, nil, nil)
 	require.Error(t, err, "the module below the directory outside of any module should be validated")
 	assert.Contains(t, err.Error(), filepath.Join(root, "a", "a.go"))
 
@@ -2062,6 +2059,22 @@ func TestRewriteDir_EntersModulesBelowNonModuleDir(t *testing.T) {
 
 	err = RewriteDir(filepath.Join(root, "..."), false, nil, true, nil, nil)
 	assert.NoError(t, err, "validation should not check the module nested in a module")
+}
+
+// tempDirOutsideModule returns a new temporary directory for a test
+// that needs a directory outside of any module. It skips the test
+// when the system temp directory is within a module, which happens
+// when some process left a go.mod in it or in one of its parents:
+// no test can make a directory outside of that module.
+func tempDirOutsideModule(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	inModule, err := isWithinModule(dir)
+	require.NoError(t, err)
+	if inModule {
+		t.Skipf("the temporary directory %s is within a module, remove the go.mod in it or in one of its parents to run this test", dir)
+	}
+	return dir
 }
 
 // TestRewriteAstFileSource_KeepsImportsOfOtherCode tests that removing

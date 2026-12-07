@@ -16,7 +16,14 @@ was released with them, it moved to `github.com/domonda/go-htmlform`.
 - **gen-func-wrappers:** uses go-astvisit under its new module path
   `unger.software/go-astvisit` `v0.1.0` instead of `github.com/ungerik/go-astvisit`.
   The generated code does not change.
-- The documentation links go-fs under its new module path `unger.software/go-fs`.
+- **gen-func-wrappers:** go-astvisit `v0.1.0` raises the dependencies
+  `golang.org/x/tools` to `v0.53.0` (from `v0.52.0`), `golang.org/x/mod` to `v0.43.0`
+  (from `v0.42.0`), `golang.org/x/sync` to `v0.25.0` (from `v0.24.0`)
+  and `go.yaml.in/yaml/v3` to `v3.0.6` (from `v3.0.5`).
+  Installing the tool with `go get -tool` raises them in your `go.mod` too.
+- The documentation names go-astvisit and go-fs by their new module paths
+  `unger.software/go-astvisit` and `unger.software/go-fs`,
+  the links still lead to their GitHub repositories.
 
 ## [1.0.0] - 2026-10-20
 

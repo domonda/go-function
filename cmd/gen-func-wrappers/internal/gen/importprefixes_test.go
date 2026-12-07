@@ -43,9 +43,10 @@ func TestDetectLocalImportPrefixes(t *testing.T) {
 	assert.Equal(t, []string{"gitlab.com/myteam/"}, prefixes, "should work with different hosting platforms")
 
 	// Test case 3: No go.mod file
-	tmpDir3 := t.TempDir()
-	prefixes = DetectLocalImportPrefixes(tmpDir3)
-	assert.Nil(t, prefixes, "should return nil when no go.mod found")
+	t.Run("no go.mod", func(t *testing.T) {
+		tmpDir3 := tempDirOutsideModule(t)
+		assert.Nil(t, DetectLocalImportPrefixes(tmpDir3), "should return nil when no go.mod found")
+	})
 
 	// Test case 4: Module path with more parts
 	tmpDir4 := t.TempDir()
