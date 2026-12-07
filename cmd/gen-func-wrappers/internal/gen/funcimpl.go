@@ -14,7 +14,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ungerik/go-astvisit"
+	"unger.software/go-astvisit"
 )
 
 // Impl represents which wrapper interfaces should be implemented.

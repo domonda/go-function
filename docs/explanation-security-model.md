@@ -20,7 +20,7 @@ Command-line arguments usually come from the user who runs the program and alrea
 
 ## Types that name resources
 
-Some types hold a reference to something on the server instead of data. `fs.File` of [go-fs](https://github.com/ungerik/go-fs) is a path string. A function like this is harmless when your own code calls it:
+Some types hold a reference to something on the server instead of data. `fs.File` of [go-fs](https://unger.software/go-fs) is a path string. A function like this is harmless when your own code calls it:
 
 ```go
 func Summarize(ctx context.Context, document fs.File) (string, error)

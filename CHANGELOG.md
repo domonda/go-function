@@ -9,6 +9,15 @@ The root module and the `cli` and `cmd/gen-func-wrappers` submodules
 are released together with the same version. Until v0.7.1 the `htmlform` submodule
 was released with them, it moved to `github.com/domonda/go-htmlform`.
 
+## [1.0.1] - 2026-12-07
+
+### Changed
+
+- **gen-func-wrappers:** uses go-astvisit under its new module path
+  `unger.software/go-astvisit` `v0.1.0` instead of `github.com/ungerik/go-astvisit`.
+  The generated code does not change.
+- The documentation links go-fs under its new module path `unger.software/go-fs`.
+
 ## [1.0.0] - 2026-10-20
 
 First stable release: the APIs of all modules and the code generated

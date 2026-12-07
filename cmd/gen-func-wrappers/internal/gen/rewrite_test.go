@@ -21,7 +21,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/ungerik/go-astvisit"
+	"unger.software/go-astvisit"
 )
 
 func Test_parseImplementsComment(t *testing.T) {
@@ -564,7 +564,7 @@ func TestRewriteAstFileSource_ValidateGenerated(t *testing.T) {
 
 import (
 	"github.com/domonda/go-function"
-	av "github.com/ungerik/go-astvisit"
+	av "unger.software/go-astvisit"
 )
 
 var exprStringWrapper = function.WrapperTODO(av.ExprString)

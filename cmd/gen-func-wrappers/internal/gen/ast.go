@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ungerik/go-astvisit"
+	"unger.software/go-astvisit"
 )
 
 // funcTypeArgNames extracts argument names from a function type AST node.
