@@ -431,5 +431,5 @@ MIT License - see LICENSE file for details
 ## Related Projects
 
 - [go-types](https://github.com/domonda/go-types) - Type definitions with string scanning support
-- [go-astvisit](https://github.com/ungerik/go-astvisit) - AST manipulation utilities used by the code generator
+- [unger.software/go-astvisit](https://github.com/ungerik/go-astvisit) - AST manipulation utilities used by the code generator
 

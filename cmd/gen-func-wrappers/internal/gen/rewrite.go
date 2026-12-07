@@ -16,8 +16,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/ungerik/go-astvisit"
 	"golang.org/x/tools/go/ast/astutil"
+	"unger.software/go-astvisit"
 )
 
 // ErrWrappersOutdated is wrapped by the error that the rewrite functions

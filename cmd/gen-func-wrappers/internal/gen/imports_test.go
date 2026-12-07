@@ -14,7 +14,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/ungerik/go-astvisit"
+	"unger.software/go-astvisit"
 )
 
 // Test_gatherFieldListImports tests which imports a wrapped function's
@@ -206,7 +206,7 @@ import (
 	"fmt"
 
 	fn "github.com/domonda/go-function"
-	"github.com/ungerik/go-astvisit"
+	"unger.software/go-astvisit"
 )
 
 func Local() string { return fmt.Sprint(fn.ScanString, astvisit.ExprString) }

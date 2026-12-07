@@ -80,7 +80,7 @@ func CallWrapperTODO(function any) CallWrapper {
 //
 // Security: the strings become argument values as they are, so don't pass
 // untrusted input for arguments of types that name files or other resources,
-// like fs.File of github.com/ungerik/go-fs which is a path on the server.
+// like fs.File of unger.software/go-fs which is a path on the server.
 type CallWithStringsWrapper interface {
 	CallWithStrings(ctx context.Context, args ...string) (results []any, err error)
 }
@@ -101,7 +101,7 @@ func CallWithStringsWrapperTODO(function any) CallWithStringsWrapper {
 //
 // Security: the strings become argument values as they are, so don't pass
 // untrusted input for arguments of types that name files or other resources,
-// like fs.File of github.com/ungerik/go-fs which is a path on the server.
+// like fs.File of unger.software/go-fs which is a path on the server.
 type CallWithNamedStringsWrapper interface {
 	CallWithNamedStrings(ctx context.Context, args map[string]string) (results []any, err error)
 }
@@ -126,7 +126,7 @@ func CallWithNamedStringsWrapperTODO(function any) CallWithNamedStringsWrapper {
 //
 // Security: the JSON values become argument values as they are, so don't pass
 // untrusted input for arguments of types that name files or other resources,
-// like fs.File of github.com/ungerik/go-fs which is a path on the server.
+// like fs.File of unger.software/go-fs which is a path on the server.
 type CallWithJSONWrapper interface {
 	CallWithJSON(ctx context.Context, argsJSON []byte) (results []any, err error)
 }

@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ungerik/go-astvisit"
 	"golang.org/x/mod/module"
+	"unger.software/go-astvisit"
 )
 
 // packageFuncs holds function declarations for a package along with package location info.

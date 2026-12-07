@@ -76,7 +76,7 @@ func ScanStrings(sourceStrings []string, destPtrs ...any) error {
 //
 // Security: a scanned string becomes the value of the destination as it is,
 // so a string scanned into a type that names a file or other resource,
-// like fs.File of github.com/ungerik/go-fs, becomes a path on the server.
+// like fs.File of unger.software/go-fs, becomes a path on the server.
 // Don't scan untrusted input into such types.
 type StringScanner interface {
 	ScanString(sourceStr string, destPtr any) error

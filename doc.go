@@ -77,7 +77,7 @@
 // or CallWithJSON become argument values as they are.
 // Don't expose functions with arguments of types that name files or other
 // resources to untrusted input like HTTP requests, for example fs.File
-// of github.com/ungerik/go-fs, which is a path string,
+// of unger.software/go-fs, which is a path string,
 // because the input becomes a path on the server.
 //
 // # Sub-packages

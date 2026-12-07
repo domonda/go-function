@@ -201,7 +201,7 @@ whose elements are unmarshalled as *bytes.Buffer, null elements stay nil.
 The replacement type has to unmarshal the JSON that callers send:
 *bytes.Buffer only shows the syntax, it unmarshals an empty buffer
 from {} and no content, while a type like fs.MemFile of
-github.com/ungerik/go-fs unmarshals the name and content of a file.
+unger.software/go-fs unmarshals the name and content of a file.
 
 The types are written like in the rewritten file. The package of the
 replacement type is resolved by the imports of the rewritten file,
@@ -211,7 +211,7 @@ is then added. A package that neither file imports is an error.
 Warning: the replacement type decides what the JSON of a caller can do.
 A path-like type makes the JSON name files of the server:
 with -replaceForJSON=fs.FileReader:fs.File, fs.File of
-github.com/ungerik/go-fs being a local file path or URI string,
+unger.software/go-fs being a local file path or URI string,
 CallWithJSON unmarshals a JSON string like "/etc/passwd" into a file
 of the server that the wrapped function can then read.
 Only use such replacements for wrappers that are called with trusted JSON.

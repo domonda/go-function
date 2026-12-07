@@ -8,4 +8,4 @@ require (
 	github.com/ungerik/go-httpx v0.0.0-20251017073014-97cd3c51cbda
 )
 
-require go.yaml.in/yaml/v3 v3.0.5 // indirect
+require go.yaml.in/yaml/v3 v3.0.6 // indirect
