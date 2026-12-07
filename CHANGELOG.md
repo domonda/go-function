@@ -21,6 +21,8 @@ was released with them, it moved to `github.com/domonda/go-htmlform`.
   (from `v0.42.0`), `golang.org/x/sync` to `v0.25.0` (from `v0.24.0`)
   and `go.yaml.in/yaml/v3` to `v3.0.6` (from `v3.0.5`).
   Installing the tool with `go get -tool` raises them in your `go.mod` too.
+- Upgraded dependencies: `go.yaml.in/yaml/v3` to `v3.0.6` in the root and `cli` modules
+  and `golang.org/x/sys` to `v0.50.0` in the `cli` module.
 - The documentation names go-astvisit and go-fs by their new module paths
   `unger.software/go-astvisit` and `unger.software/go-fs`,
   the links still lead to their GitHub repositories.
